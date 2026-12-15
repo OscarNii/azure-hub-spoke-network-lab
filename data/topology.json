@@ -1,0 +1,11 @@
+{
+  "name": "Secure Azure Hub-and-Spoke Network Lab",
+  "region": "westeurope",
+  "vnets": [
+    {"name": "vnet-hub-lab", "cidr": "10.0.0.0/16", "subnets": ["AzureFirewallSubnet 10.0.0.0/26", "AzureBastionSubnet 10.0.0.64/26", "snet-shared 10.0.1.0/24"]},
+    {"name": "vnet-spoke-prod", "cidr": "10.1.0.0/16", "subnets": ["snet-web 10.1.1.0/24", "snet-app 10.1.2.0/24", "snet-data 10.1.3.0/24"]},
+    {"name": "vnet-spoke-nonprod", "cidr": "10.2.0.0/16", "subnets": ["snet-workload 10.2.1.0/24"]}
+  ],
+  "peerings": ["hub-to-prod", "prod-to-hub", "hub-to-nonprod", "nonprod-to-hub"],
+  "security": ["NSG tier isolation", "optional Azure Firewall", "optional Azure Bastion", "storage private endpoint", "Private DNS"]
+}
